@@ -1,0 +1,167 @@
+/* Piano Roll Styles */
+.piano-roll {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    background: var(--color-bg-primary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+}
+
+/* Piano Keys */
+.piano-keys {
+    width: 60px;
+    flex-shrink: 0;
+    background: var(--color-bg-secondary);
+    border-right: 1px solid var(--color-border);
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+
+.piano-keys::-webkit-scrollbar {
+    display: none;
+}
+
+.piano-key {
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    user-select: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.piano-key.white {
+    background: linear-gradient(90deg, #2a2a3e 0%, #32324a 100%);
+}
+
+.piano-key.black {
+    background: linear-gradient(90deg, #1a1a28 0%, #22223a 100%);
+}
+
+.piano-key:hover {
+    background: var(--color-primary);
+}
+
+.piano-key:active {
+    background: var(--color-primary-dark);
+}
+
+.key-label {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+/* Grid */
+.piano-roll-grid {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+}
+
+.piano-roll-content {
+    position: relative;
+}
+
+.piano-roll-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: crosshair;
+}
+
+/* Toolbar */
+.piano-roll-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    background: var(--color-bg-secondary);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.toolbar-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--color-border);
+    margin: 0 var(--space-sm);
+}
+
+.toolbar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.toolbar-btn:hover {
+    background: var(--color-bg-elevated);
+    color: var(--color-text-primary);
+}
+
+.toolbar-btn.active {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: var(--color-primary);
+    color: var(--color-primary-light);
+}
+
+/* Grid Size Selector */
+.grid-select {
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+/* Velocity Slider */
+.velocity-slider {
+    width: 80px;
+    height: 4px;
+    -webkit-appearance: none;
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-full);
+    outline: none;
+}
+
+.velocity-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+}
+
+/* Note Tooltip */
+.note-tooltip {
+    position: absolute;
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--color-bg-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    color: var(--color-text-primary);
+    pointer-events: none;
+    z-index: 100;
+    white-space: nowrap;
+}
